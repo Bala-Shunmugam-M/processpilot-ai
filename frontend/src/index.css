@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: hsl(210 33% 99%);
+    color: hsl(222 47% 11%);
+}
+
+code, .font-mono, pre {
+    font-family: 'JetBrains Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+}
+
+@layer base {
+    :root {
+        --background: 210 33% 99%;
+        --foreground: 222 47% 11%;
+
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+
+        --primary: 213 94% 33%;
+        --primary-foreground: 210 40% 98%;
+
+        --secondary: 210 25% 96%;
+        --secondary-foreground: 222 47% 11%;
+
+        --muted: 210 25% 96%;
+        --muted-foreground: 215 16% 40%;
+
+        --accent: 196 83% 92%;
+        --accent-foreground: 222 47% 11%;
+
+        --destructive: 0 84% 55%;
+        --destructive-foreground: 210 40% 98%;
+
+        --border: 214 20% 90%;
+        --input: 214 20% 90%;
+        --ring: 196 92% 45%;
+
+        --chart-1: 213 94% 33%;
+        --chart-2: 196 92% 45%;
+        --chart-3: 142 72% 32%;
+        --chart-4: 45 93% 47%;
+        --chart-5: 0 84% 55%;
+
+        --radius: 0.75rem;
+
+        --status-stable: 142 72% 32%;
+        --status-warning: 45 93% 47%;
+        --status-drift: 24 94% 45%;
+        --status-highrisk: 0 84% 55%;
+
+        --status-stable-bg: 142 52% 94%;
+        --status-warning-bg: 48 96% 92%;
+        --status-drift-bg: 24 96% 92%;
+        --status-highrisk-bg: 0 93% 94%;
+
+        --chart-grid: 214 20% 90%;
+        --brand-blue: 213 94% 33%;
+        --brand-cyan: 196 92% 45%;
+        --brand-cyan-soft: 196 83% 92%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Custom scrollbar (industrial style) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(214 20% 85%); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(214 20% 75%); }
+
+/* Subtle pulsing dot for 'Live' indicator */
+@keyframes pp-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.4); }
+}
+.pp-live-dot::after {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 9999px;
+  background: hsl(var(--status-stable));
+  animation: pp-pulse 1.6s ease-in-out infinite;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-live-dot::after { animation: none; }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] { display: contents !important; }
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit; margin-right: inherit; margin-top: inherit; margin-bottom: inherit;
+        padding-left: inherit; padding-right: inherit; padding-top: inherit; padding-bottom: inherit;
+        column-gap: inherit; row-gap: inherit; gap: inherit;
+    }
+}

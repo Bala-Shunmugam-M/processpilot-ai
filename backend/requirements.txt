@@ -1,0 +1,21 @@
+# ProcessPilot AI - backend dependencies (local independent build)
+
+# Web framework
+fastapi==0.110.1
+uvicorn[standard]==0.25.0
+python-multipart>=0.0.9
+
+# Async MongoDB
+motor==3.3.1
+pymongo==4.5.0
+
+# Data analysis
+pandas>=2.2.0
+numpy>=1.26.0
+
+# LLM (direct Anthropic SDK)
+anthropic>=0.40.0
+
+# Config & validation
+python-dotenv>=1.0.1
+pydantic>=2.6.4

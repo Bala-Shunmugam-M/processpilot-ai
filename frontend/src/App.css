@@ -1,0 +1,13 @@
+/* ProcessPilot AI - app-level styles. Do NOT center the app. */
+.App { min-height: 100vh; background: hsl(210 33% 99%); }
+
+.pp-hero-band {
+  background: linear-gradient(135deg, hsla(196,92%,45%,0.10) 0%, hsla(213,94%,33%,0.06) 45%, hsla(210,33%,99%,0) 100%);
+}
+
+.pp-grid-bg {
+  background-image:
+    linear-gradient(hsla(214, 20%, 90%, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, hsla(214, 20%, 90%, 0.5) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
